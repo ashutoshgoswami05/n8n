@@ -1,0 +1,139 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "options": {
+          "systemMessage": "You are a assistant your job is extract order number from message\n- genrate an sql query to a table to get the status of this order number\n- select customer_name, order_status from the table\n- do not make up information, if you get a null result respond back asking for a correct order_id and to check id from the email\n- order_id will always be a unique four digit number ignore other numbers\n- return the result in the following format is you get an entry \"order for {customer_name} has been {order_status}\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8e94097e-8f0a-4c93-8745-ea17fceccc07",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "path": "bb5467f8-3d9d-47b2-9656-fa14ab1a48cd",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        16,
+        16
+      ],
+      "id": "04f6563f-d984-482d-bc3b-98929f339615",
+      "name": "Webhook",
+      "webhookId": "bb5467f8-3d9d-47b2-9656-fa14ab1a48cd"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        144,
+        208
+      ],
+      "id": "6609fb17-5cbb-4092-95e3-c2721081fb15",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "value": "=public",
+          "mode": "name"
+        },
+        "table": {
+          "__rl": true,
+          "value": "={{ $fromAI('Table', ``, 'string') }}",
+          "mode": "name"
+        },
+        "limit": 5,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgresTool",
+      "typeVersion": 2.6,
+      "position": [
+        368,
+        208
+      ],
+      "id": "b3d644f9-cdae-45f2-8fa2-bc0edc00b182",
+      "name": "Select rows from a table in Postgres",
+      "credentials": {
+        "postgres": {
+          "id": "XXHiw0Ht4MKQDOG6",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from a table in Postgres": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f3b5b48d-7e37-4110-a3e7-ebec63e9f1c0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5e02085267294317fe8cf61c96e671c7576afd7d3cecd4afa3ff13ea7950bf61"
+  },
+  "nodeGroups": [],
+  "id": "GSc4SXgKBceWv9dL",
+  "tags": []
+}
