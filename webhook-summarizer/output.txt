@@ -1,0 +1,3 @@
+{
+    "output": "```json\n{\n  \"summary\": [\n    \"Project deadlines were discussed.\",\n    \"The API will be finished by Friday.\",\n    \"UI mockups will be prepared by Wednesday.\",\n    \"The beta version will be deployed next week.\"\n  ],\n  \"action_items\": {\n    \"Finish the API\": {\n      \"assignee\": \"John\",\n      \"deadline\": \"Friday\"\n    },\n    \"Prepare the UI mockups\": {\n      \"assignee\": \"Priya\",\n      \"deadline\": \"Wednesday\"\n    },\n    \"Deploy the beta version\": {\n      \"assignee\": \"Team\",\n      \"deadline\": \"Next week\"\n    }\n  }\n}\n```"
+}

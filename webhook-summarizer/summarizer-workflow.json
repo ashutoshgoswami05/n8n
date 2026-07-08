@@ -1,0 +1,97 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "27c5e362-aa2b-4eff-a701-31d64179b292",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7bc9049b-4538-44c9-948d-8d6ca2d39910",
+      "name": "Webhook",
+      "webhookId": "27c5e362-aa2b-4eff-a701-31d64179b292"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant \n- Summarize the message given\n- classify the actions items with the assignee\n- Use this json as particular response\n- dont assume anything, dont respond back and ask questions, if anything is unknown put it as null\n- {\"summary\":[],\"action_items\":[\"actionitem1\":{\"assignee\",\"deadline\"},\"actionitem2\":{\"assignee\",\"deadline\"}]}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "2304a086-50ee-4ca9-8d91-2b60fc306440",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        192
+      ],
+      "id": "87945110-cbe6-4771-8d35-5801e19925bd",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d55260ca-26e5-4042-9c13-d61df9ed962f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5e02085267294317fe8cf61c96e671c7576afd7d3cecd4afa3ff13ea7950bf61"
+  },
+  "nodeGroups": [],
+  "id": "Zox7mpEznQi3OwpY",
+  "tags": []
+}
